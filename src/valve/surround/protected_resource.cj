@@ -1,0 +1,120 @@
+macro package valve.surround
+
+from std import ast.*
+from std import collection.*
+import valve.statement.*
+import valve.limiter.*
+
+/**
+资源限流的宏
+使用方式：在需要进行资源保护的函数上添加
+@ProtectedResrouce[resource="fallback",fallback="def"]      name为限流RuleManager内添加的规则的resource名称，如不配置则为default。fallback为降级函数，可不配置
+
+如使用默认资源名称并且不配置降级函数 @ProtectedResrouce[]  ，根据仓颉语言规则 [] 不可省略
+
+*/
+public macro ProtectedResrouce(attrTokens: Tokens, input: Tokens): Tokens {
+    var annArgs: ArrayList<Property> = TokenTools.astToProperty(attrTokens) //解析宏的属性
+    var propertyOperator = PropertyOperator(annArgs) //属性的辅助操作类
+
+    let statement: InsertStatement = InsertStatement() //用于拼接环绕目标代码的语句
+    var tokenList: ArrayList<Token> = TokenTools.tokenToArrayList(input) //把 Tokens 转为ArrayList以便操作插入语句
+
+    var firstLcurl: Int64 = TokenTools.findFirstToken(tokenList, TokenKind.LCURL) //找到函数的第一个 { 符号的位置
+    if (-1 != firstLcurl) {
+        tokenList.insertAll(firstLcurl + 1, statement.before(propertyOperator)) //在原始代码前插入
+    }
+    var lastRcurl: Int64 = TokenTools.findLastToken(tokenList, TokenKind.RCURL)
+    if (-1 != firstLcurl && -1 != lastRcurl) {
+        tokenList.insertAll(lastRcurl, statement.after(propertyOperator)) //在原始代码后插入
+    }
+
+    let resTokens = Tokens(tokenList)
+    return resTokens
+}
+
+
+
+class TokenTools {
+    //把Tokens数据类型转为ArrayList以便做插入，Tokens类型目前支持的操作太少
+    public static func tokenToArrayList(tokens: Tokens): ArrayList<Token> {
+        var tokenList: ArrayList<Token> = ArrayList<Token>()
+
+        for (i in 0..tokens.size) {
+            var token: Token = tokens[i]
+            tokenList.append(token)
+        }
+
+        return tokenList
+    }
+
+    //查找第一个指定类型的token，主要用于查找函数体的第一个 { 号
+    public static func findFirstToken(list: ArrayList<Token>, kind: TokenKind): Int64 {
+        for (i in 0..list.size) {
+            var token: Token = list[i]
+            if (token.kind == kind) {
+                return Int64(i)
+            }
+        }
+        return -1
+    }
+    
+    //查找最后一个指定类型的token，主要用于查找函数体的最后一个 }号
+    public static func findLastToken(list: ArrayList<Token>, kind: TokenKind): Int64 {
+        var pos = -1
+        for (i in 0..list.size) {
+            var token: Token = list[i]
+            if (token.kind == kind) {
+                pos = i
+            }
+        }
+        return Int64(pos)
+    }
+    //将Tokens转为 ArrayList<Property>类型，用于读取宏的 key=value,key=value 格式参数
+    public static func astToProperty(attrTokens: Tokens): ArrayList<Property> {
+        var configGroup: ArrayList<ArrayList<Token>> = ArrayList<ArrayList<Token>>()
+        var propertys: ArrayList<Property> = ArrayList<Property>()
+
+        var tmp: ArrayList<Token> = ArrayList<Token>()
+        for (i in 0..attrTokens.size) { // 分隔参数
+            var token: Token = attrTokens[i]
+            if (TokenKind.COMMA == token.kind) {
+                configGroup.append(tmp)
+                tmp = ArrayList<Token>()
+                continue
+            }
+
+            if (TokenKind.COMMA != token.kind) {
+                tmp.append(token)
+            }
+
+            if (i == attrTokens.size - 1) {
+                configGroup.append(tmp)
+                tmp = ArrayList<Token>()
+            }
+        }
+
+        for (i in 0..configGroup.size) {
+            var iterm: ArrayList<Token> = configGroup[i]
+
+            if (3 == iterm.size) {
+                if (TokenKind.IDENTIFIER == iterm[0].kind && TokenKind.ASSIGN == iterm[1].kind) {
+                    var key: String = iterm[0].value
+                    var value: String = iterm[2].value
+                    var p: Property = Property(key, value)
+                    propertys.append(p)
+                }
+            } else if (1 == iterm.size) {
+                if (TokenKind.IDENTIFIER == iterm[0].kind) {
+                    var key: String = iterm[0].value
+                    var p: Property = Property(Some(key), None)
+                    propertys.append(p)
+                }
+            }
+        }
+
+        return propertys
+    }
+}
+
+

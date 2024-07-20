@@ -1,0 +1,25 @@
+{
+  "cjc_version": "0.45.2",
+  "organization": "Beijing Baolande Software Corporation",
+  "name": "hystrix_cj",
+  "description": "服务熔断降级组件",
+  "version": "0.1.0",
+  "build_dir": "",
+  "src_dir": "",
+  "dependencies": {},
+  "requires": {},
+  "dev_requires": {},
+  "package_requires": {
+    "path_option": [],
+    "package_option": {}
+  },
+  "foreign_requires": {},
+  "output_type": "static",
+  "command_option": "-Woff unused",
+  "condition_option": {},
+  "link_option": "",
+  "cross_compile_configuration": {},
+  "scripts": {},
+  "package_configuration": {},
+  "lto": ""
+}
