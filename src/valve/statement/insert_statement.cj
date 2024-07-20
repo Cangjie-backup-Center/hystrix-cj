@@ -62,16 +62,40 @@ public class InsertStatement {
         list.append(Token(TokenKind.NL))
         if (propertyOperator.getValueOrNone("fallback").isSome()) { //处理降级
             var functionName = propertyOperator.getValueOrNone("fallback").getOrThrow()
-            list.append(Token(TokenKind.RETURN, "return")) //return                  // return
-            list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
-            list.append(Token(TokenKind.LPAREN)) //括号
-            list.append(Token(TokenKind.RPAREN))
+            if(functionName.contains(".")){
+                let funCall:Array<String> = functionName.split(".",2,removeEmpty:true)
+                let className=funCall[0]
+                let methodName=funCall[1]
+                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.append(Token(TokenKind.IDENTIFIER, className))
+                list.append(Token(TokenKind.DOT, ".")) 
+                list.append(Token(TokenKind.IDENTIFIER, methodName))
+                list.append(Token(TokenKind.LPAREN)) //括号
+                list.append(Token(TokenKind.RPAREN))
+            }else{
+                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
+                list.append(Token(TokenKind.LPAREN)) //括号
+                list.append(Token(TokenKind.RPAREN))
+            }
         } else if (propertyOperator.getValueOrNone("fallbackFunc").isSome()) { //因为开始设计时，打算支持一种 fallbackExpression
             var functionName = propertyOperator.getValueOrNone("fallbackFunc").getOrThrow()
-            list.append(Token(TokenKind.RETURN, "return")) //return
-            list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名
-            list.append(Token(TokenKind.LPAREN))
-            list.append(Token(TokenKind.RPAREN))
+            if(functionName.contains(".")){
+                let funCall:Array<String> = functionName.split(".",2,removeEmpty:true)
+                let className=funCall[0]
+                let methodName=funCall[1]
+                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.append(Token(TokenKind.IDENTIFIER, className))
+                list.append(Token(TokenKind.DOT, ".")) 
+                list.append(Token(TokenKind.IDENTIFIER, methodName))
+                list.append(Token(TokenKind.LPAREN)) //括号
+                list.append(Token(TokenKind.RPAREN))
+            }else{
+                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
+                list.append(Token(TokenKind.LPAREN)) //括号
+                list.append(Token(TokenKind.RPAREN))
+            }
         } else { //没有配置降级函数，抛出 BlockException异常
             list.append(Token(TokenKind.THROW, "throw")) //throw
             list.append(Token(TokenKind.IDENTIFIER, "blockException")) // e
