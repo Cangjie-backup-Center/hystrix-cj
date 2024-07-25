@@ -1,0 +1,16 @@
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+.settings/
+.vscode/
+.cache/
+build/
+.cjpm-history
+module-lock.json
+*.log
+*.macrocall
+*.errlog
+*.outlog
+target
+cjpm.lock
