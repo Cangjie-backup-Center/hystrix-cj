@@ -1,18 +1,22 @@
-package valve.standard
+package valve.manager
 
 from std import collection.*
+from std import log.*
+import valve.standard.AbstractRule
+import valve.config.XmlRulesParser
 
 /**
 规则管理器
 定义的规则对象需要调用此类的putRule才会生效
 */
 public class RuleManager{
+    private static let logger: SimpleLogger = SimpleLogger()
     //key是资源名称，value是规则列表
     private static var _ruleResourceMap: HashMap<String,ArrayList<AbstractRule>> = HashMap<String,ArrayList<AbstractRule>>()
 
     public static func putRule(rule: AbstractRule) :Unit{
         var ruleResourceName:String = rule.resource
-
+        logger.info("RuleManager put:"+rule.toString())
         if(_ruleResourceMap.contains(ruleResourceName)){   //资源配置已存在
             var ruleList: ArrayList<AbstractRule> = _ruleResourceMap[ruleResourceName]
             for(i in 0..ruleList.size){        //先检查是否有相同ruleKey，存在就覆盖
@@ -38,6 +42,28 @@ public class RuleManager{
             _ruleResourceMap[ruleResourceName] = ruleList
         }
     }
+
+    /**
+    * 批量添加规则
+    */
+    public static func putRuleList(rules: ArrayList<AbstractRule>) :Unit{
+        for(rule in rules){
+            putRule(rule)
+        }
+    }
+
+    /**
+    * 加载规则配置文件
+    */
+    public static func loadFromConfigFile(filePath:String) :Unit{
+        let paser = XmlRulesParser()
+        let rules:ArrayList<AbstractRule> = paser.parse(filePath)
+        logger.info("The number of rule from the file:${rules.size}")
+        for (rule in rules) {
+            putRule(rule)
+        }
+    }
+
 
     public static func getRuleList(rule:String):Option<ArrayList<AbstractRule>>{
         if(_ruleResourceMap.contains(rule)){

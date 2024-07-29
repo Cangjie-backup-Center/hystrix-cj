@@ -28,4 +28,7 @@ public class TpsRule <: AbstractRule {
             this._count = value
         }
     }
+    public func toString():String{
+        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, count:${_count}}"
+    }
 }

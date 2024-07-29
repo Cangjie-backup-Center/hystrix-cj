@@ -46,4 +46,7 @@ public class AverageResponseTimeRule <: AbstractRule {
             this._durationSecond = value
         }
     }
+    public func toString():String{
+        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, avgTimeMillisecond:${_avgTimeMillisecond}, durationSecond:${_durationSecond}, minRequest:${_minRequest}}"
+    }
 }

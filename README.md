@@ -2,7 +2,7 @@
 
 ## 使用方法
 
-### 定义规则
+### 使用代码的方式定义规则
 
 1. 根据并发数限制
 
@@ -10,7 +10,7 @@
 
 导入包
 ```
-from hystrix_cj import valve.standard.*
+from hystrix_cj import valve.manager.RuleManager
 from hystrix_cj import valve.processors.threads.*
 ```
  规则配置
@@ -28,7 +28,7 @@ RuleManager.putRule(rule)              //添加到管理器中
 
 导入包
 ```
-from hystrix_cj import valve.standard.*
+from hystrix_cj import valve.manager.RuleManager
 from hystrix_cj import valve.processors.tps.*
 ```
 
@@ -49,7 +49,7 @@ RuleManager.putRule(rule)              //添加到管理器中
 导入包
 
 ```
-from hystrix_cj import valve.standard.*
+from hystrix_cj import valve.manager.RuleManager
 from hystrix_cj import valve.processors.average_response_time.*
 
 ```
@@ -72,7 +72,7 @@ rule.durationSecond=30                  //熔断持续时间，单位秒。
 导入包
 
 ```
-from hystrix_cj import valve.standard.*
+from hystrix_cj import valve.manager.RuleManager
 from hystrix_cj import valve.processors.call_exception.*
 ```
 
@@ -86,6 +86,26 @@ rule.count=3                        //最大异常数
 rule.durationSecond=30              //熔断持续时间，单位秒。
 ```
 
+### 使用配置文件的方式定义规则
+配置文件方式配置规则和代码方式在工程中使用一种即可  
+如果同时使用了配置文件和代码配置，配置会同时生效，并且相同的resource和规则类型，后加载的会覆盖前加载的 
+
+配置文件示例
+使用xml文件配置，根节点为rules,其下可以配置任意多个tpsRule、threadsRule、callExceptionRule、averageResponseTimeRule节点。属性参考用代码的方式定义规则中的内容
+```
+<rules>
+    <tpsRule resource="tpsResource" mainSwitch="false" statisticalSecond="30" count="100" />
+    <threadsRule resource="thread" mainSwitch="true" maxThreads="1" />
+    <callExceptionRule resource="callExceptionResource" mainSwitch="false" statisticalSecond="30" count="100" durationSecond="5" />
+    <averageResponseTimeRule resource="responseResource" mainSwitch="false" statisticalSecond="30" avgTimeMillisecond="100" minRequest="5" durationSecond="5" />
+</rules>
+```
+
+配置文件加载方式
+```
+//此示例展示了在silo工程中读取resources目录下rules.xml配置文件
+RuleManager.loadFromConfigFile("./resources/rules.xml") 
+```
 
 ### 配置被保护的资源
 

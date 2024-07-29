@@ -16,4 +16,7 @@ public class ThreadsRule <: AbstractRule {
             this._maxThreads = value
         }
     }
+    public func toString():String{
+        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, maxThreads:${_maxThreads}}"
+    }
 }

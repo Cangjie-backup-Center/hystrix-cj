@@ -4,7 +4,8 @@ from std import collection.*
 
 import valve.processors.ProcessingCenter
 import valve.constants.*
-import valve.standard.*
+import valve.standard.AbstractRule
+import valve.manager.RuleManager
 
 /**
 资源限制的关键入口

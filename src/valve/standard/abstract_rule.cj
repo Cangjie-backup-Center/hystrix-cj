@@ -42,4 +42,7 @@ public abstract class AbstractRule {
             this._mainSwitch = value
         }
     }
+    public open func toString():String{
+        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}}"
+    }
 }

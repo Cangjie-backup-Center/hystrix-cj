@@ -36,4 +36,7 @@ public class CallExceptionRule <: AbstractRule {
             this._durationSecond = value
         }
     }
+    public func toString():String{
+        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, count:${_count}, durationSecond:${_durationSecond}}"
+    }
 }
