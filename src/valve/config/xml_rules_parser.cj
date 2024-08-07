@@ -5,8 +5,10 @@ from encoding import xml.XmlElement
 from encoding import xml.XmlException
 from encoding import xml.XmlAttr
 from std import fs.*
+from std import log.*
 from std import collection.ArrayList
 from std import convert.Parsable
+from std import console.Console
 import valve.processors.average_response_time.AverageResponseTimeRule
 import valve.processors.call_exception.CallExceptionRule
 import valve.processors.threads.ThreadsRule
@@ -15,6 +17,8 @@ import valve.standard.AbstractRule
 
 
 public class XmlRulesParser {
+    private static let logger: SimpleLogger = SimpleLogger("RuleManager", LogLevel.INFO, Console.stdOut)   //这里日志名称保持和RuleManager一致
+
     public func parse(configFilePath: String): ArrayList<AbstractRule> {
         let rules = ArrayList<AbstractRule>()
         if (let Some(rootElement) <- getRootElement(configFilePath)) {
@@ -139,6 +143,8 @@ public class XmlRulesParser {
             let xmlParser = XmlParser()
             let rootElement = xmlParser.parse(content)
             return rootElement
+        }else{
+            logger.error("The configuration file does not exist: "+ configFilePath)
         }
 
         return None<XmlElement>

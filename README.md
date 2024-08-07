@@ -94,10 +94,10 @@ rule.durationSecond=30              //熔断持续时间，单位秒。
 使用xml文件配置，根节点为rules,其下可以配置任意多个tpsRule、threadsRule、callExceptionRule、averageResponseTimeRule节点。属性参考用代码的方式定义规则中的内容
 ```
 <rules>
-    <tpsRule resource="tpsResource" mainSwitch="false" statisticalSecond="30" count="100" />
-    <threadsRule resource="thread" mainSwitch="true" maxThreads="1" />
-    <callExceptionRule resource="callExceptionResource" mainSwitch="false" statisticalSecond="30" count="100" durationSecond="5" />
-    <averageResponseTimeRule resource="responseResource" mainSwitch="false" statisticalSecond="30" avgTimeMillisecond="100" minRequest="5" durationSecond="5" />
+    <tpsRule resource="tpsResource" statisticalSecond="30" count="100" />
+    <threadsRule resource="thread" maxThreads="1" />
+    <callExceptionRule resource="callExceptionResource" statisticalSecond="30" count="100" durationSecond="5" />
+    <averageResponseTimeRule resource="responseResource" statisticalSecond="30" avgTimeMillisecond="100" minRequest="5" durationSecond="5" />
 </rules>
 ```
 
