@@ -23,13 +23,14 @@
  
 package hystrix_cj.valve.log
 
-import stdx.log.*
-import stdx.logger.*
+import stdx.log.Logger as SysLogger
+import stdx.log.getGlobalLogger
+
 /**
 日志集中处理
 */
 public open class Logger{
-    private static let logger = getGlobalLogger()
+    private static let logger:SysLogger = getGlobalLogger()
     private static let ins:Logger = Logger()
     private static const prefix:String="hystrix_cj :"
 

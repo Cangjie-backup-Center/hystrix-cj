@@ -46,7 +46,6 @@ public class ThreadsProcessor <: ProcessorInterface {
     public func begin(storage:Storage, abstractRule: AbstractRule): Unit {
         var resourceCounter:AtomicInt64 = storage.getResourceSimpleIntCounter()
         resourceCounter.fetchAdd(1)
-        println("begin:"+resourceCounter.load().toString())
     }
 
     public func execute(storage:Storage, abstractRule: AbstractRule): Unit {
@@ -58,7 +57,6 @@ public class ThreadsProcessor <: ProcessorInterface {
         var resourceCounter: AtomicInt64 = storage.getResourceSimpleIntCounter()
         
         var maxThreads: Int64 = threadsRule.maxThreads.getOrThrow()
-        println("execute:"+resourceCounter.load().toString())
         if (resourceCounter.load() > maxThreads) { 
             throw BlockException("Maximum number of threads limit")
         }
@@ -70,7 +68,5 @@ public class ThreadsProcessor <: ProcessorInterface {
     public func recovery(storage:Storage): Unit {
         var resourceCounter:AtomicInt64 = storage.getResourceSimpleIntCounter()
         resourceCounter.fetchSub(1)
-        println("recovery:"+resourceCounter.load().toString())
-        println("thread count: ${resourceCounter.load()}")
     }
 }
