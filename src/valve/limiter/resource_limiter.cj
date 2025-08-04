@@ -21,14 +21,14 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.limiter
+package hystrix_cj.valve.limiter
 
-from std import collection.*
+import std.collection.*
 
-import valve.processors.ProcessingCenter
-import valve.constants.*
-import valve.standard.AbstractRule
-import valve.manager.RuleManager
+import hystrix_cj.valve.processors.ProcessingCenter
+import hystrix_cj.valve.constants.*
+import hystrix_cj.valve.standard.AbstractRule
+import hystrix_cj.valve.manager.RuleManager
 
 /**
 资源限制的关键入口
@@ -60,7 +60,6 @@ public class ResourceLimiter <: Resource {
         var ruleList: ?ArrayList<AbstractRule> = RuleManager.getRuleList(this._resource)        //获得所有限制规则
         this._processingCenter = ProcessingCenter.instance(this._resource, ruleList)
             //this._processingCenter = Some(ProcessingCenter(this._resource, ruleList))                 //新建一个执行器
-
         if(this._processingCenter.isSome()){
             this._processingCenter.getOrThrow().begin()                    //执行 计数器
             this._processingCenter.getOrThrow().execute()                 //执行 资源限制规则

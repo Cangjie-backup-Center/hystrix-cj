@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.standard
+package hystrix_cj.valve.standard
 
-import valve.statistics.Storage
+import hystrix_cj.valve.statistics.Storage
 
 /**
 所有规则执行器的接口

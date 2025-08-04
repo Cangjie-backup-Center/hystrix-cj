@@ -21,11 +21,12 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.statistics
+package hystrix_cj_unit_test.valve.statistics
 
-from std import time.*
-from std import sync.*
-from hystrix_cj import valve.statistics.*
+import std.time.*
+import std.sync.*
+import hystrix_cj.valve.statistics.*
+
 @Test
 class StorageTest{
 
@@ -33,15 +34,17 @@ class StorageTest{
     func threadCounterTest():Unit{
         println("thread counter test")
         var storage1:Storage = Storage("resource","rule")
-        storage1.threadCounter.put("key", "value1")
+        storage1.threadCounter.add("key", "value1")
         var storage2:Storage = Storage("resource","rule")
-        storage2.threadCounter.put("key", "value2")
+        storage2.threadCounter.add("key", "value2")
 
         var storage1Value = (storage1.threadCounter.get("key").getOrThrow() as String).getOrThrow()
         println("storage1:${storage1Value}")
+        @Expect(storage1Value, "value1")
 
         var storage2Value = (storage2.threadCounter.get("key").getOrThrow() as String).getOrThrow()
         println("storage2:${storage2Value}")
+        @Expect(storage2Value, "value2")
     }
 
 
@@ -49,14 +52,16 @@ class StorageTest{
     func resourceCounterTest():Unit{
         println("resource counter test")
         var storage1:Storage = Storage("resource","rule")
-        storage1.resourceCounter.put("key", "value1")
+        storage1.resourceCounter.add("key", "value1")
         var storage2:Storage = Storage("resource","rule")
-        storage2.resourceCounter.put("key", "value2")
+        storage2.resourceCounter.add("key", "value2")
 
         var storage1Value = (storage1.resourceCounter.get("key").getOrThrow() as String).getOrThrow()
         println("storage1:${storage1Value}")
+        @Expect(storage1Value, "value2")
 
         var storage2Value = (storage2.resourceCounter.get("key").getOrThrow() as String).getOrThrow()
         println("storage2:${storage2Value}")
+        @Expect(storage2Value, "value2")
     }
 }

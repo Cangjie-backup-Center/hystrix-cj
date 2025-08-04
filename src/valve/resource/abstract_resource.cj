@@ -21,9 +21,8 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.resource
+package hystrix_cj.valve.resource
 
-from std import collection.*
 
 public abstract class AbstractResource <:Equatable<AbstractResource> {
     private var resourceName: String

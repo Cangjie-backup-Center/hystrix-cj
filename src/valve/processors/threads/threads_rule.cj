@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors.threads
+package hystrix_cj.valve.processors.threads
 
-import valve.standard.AbstractRule
+import hystrix_cj.valve.standard.AbstractRule
 
 public class ThreadsRule <: AbstractRule {
     private var _maxThreads: Option<Int64>   //最大线程数
@@ -40,6 +40,6 @@ public class ThreadsRule <: AbstractRule {
         }
     }
     public func toString():String{
-        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, maxThreads:${_maxThreads}}"
+        return "{resource:\"${_resource}\", maxThreads:${_maxThreads}}"
     }
 }

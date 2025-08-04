@@ -21,12 +21,12 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-macro package valve.surround
+macro package hystrix_cj.valve.surround
 
-from std import ast.*
-from std import collection.*
-import valve.statement.*
-import valve.limiter.*
+import std.ast.*
+import std.collection.*
+import hystrix_cj.valve.statement.*
+import hystrix_cj.valve.limiter.*
 
 /**
 资源限流的宏
@@ -45,11 +45,11 @@ public macro ProtectedResrouce(attrTokens: Tokens, input: Tokens): Tokens {
 
     var firstLcurl: Int64 = TokenTools.findFirstToken(tokenList, TokenKind.LCURL) //找到函数的第一个 { 符号的位置
     if (-1 != firstLcurl) {
-        tokenList.insertAll(firstLcurl + 1, statement.before(propertyOperator)) //在原始代码前插入
+        tokenList.add( all:statement.before(propertyOperator), at:(firstLcurl + 1)) //在原始代码前插入
     }
     var lastRcurl: Int64 = TokenTools.findLastToken(tokenList, TokenKind.RCURL)
     if (-1 != firstLcurl && -1 != lastRcurl) {
-        tokenList.insertAll(lastRcurl, statement.after(propertyOperator)) //在原始代码后插入
+        tokenList.add(all:statement.after(propertyOperator), at:lastRcurl) //在原始代码后插入
     }
 
     let resTokens = Tokens(tokenList)
@@ -65,7 +65,7 @@ class TokenTools {
 
         for (i in 0..tokens.size) {
             var token: Token = tokens[i]
-            tokenList.append(token)
+            tokenList.add(token)
         }
 
         return tokenList
@@ -102,17 +102,17 @@ class TokenTools {
         for (i in 0..attrTokens.size) { // 分隔参数
             var token: Token = attrTokens[i]
             if (TokenKind.COMMA == token.kind) {
-                configGroup.append(tmp)
+                configGroup.add(tmp)
                 tmp = ArrayList<Token>()
                 continue
             }
 
             if (TokenKind.COMMA != token.kind) {
-                tmp.append(token)
+                tmp.add(token)
             }
 
             if (i == attrTokens.size - 1) {
-                configGroup.append(tmp)
+                configGroup.add(tmp)
                 tmp = ArrayList<Token>()
             }
         }
@@ -125,13 +125,13 @@ class TokenTools {
                     var key: String = iterm[0].value
                     var value: String = iterm[2].value
                     var p: Property = Property(key, value)
-                    propertys.append(p)
+                    propertys.add(p)
                 }
             } else if (1 == iterm.size) {
                 if (TokenKind.IDENTIFIER == iterm[0].kind) {
                     var key: String = iterm[0].value
                     var p: Property = Property(Some(key), None)
-                    propertys.append(p)
+                    propertys.add(p)
                 }
             }
         }

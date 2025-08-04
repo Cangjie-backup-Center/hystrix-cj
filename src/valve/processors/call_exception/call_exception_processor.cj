@@ -21,20 +21,21 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.call_exception
+package hystrix_cj.valve.processors.call_exception
 
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import random.Random
-import valve.statistics.*
-import valve.exception.BlockException
-import valve.standard.ProcessorInterface
+import std.collection.*
+import std.sync.*
+import std.time.*
+import std.random.Random
+import hystrix_cj.valve.statistics.*
+import hystrix_cj.valve.standard.*
+import hystrix_cj.valve.exception.BlockException
+import hystrix_cj.valve.standard.ProcessorInterface
 
 public class CallExceptionProcessor <: ProcessorInterface {
     public static const RULE_KEY_CALL_EXCEPTION = "RULE_KEY_CALL_EXCEPTION"
     private static const BLOCKTIME_KEY = "blockTime"
-    private static let _mtx = ReentrantMutex()
+    //private static let _mtx = ReentrantMutex()
     private static var _processor: CallExceptionProcessor = CallExceptionProcessor()
 
     private init() {
@@ -76,7 +77,7 @@ public class CallExceptionProcessor <: ProcessorInterface {
         let totalException = exceptionSlidingWindow.getTotal()
         
         if (exceptionRule.count.isSome() && exceptionRule.count.getOrThrow() < totalException) {
-            storage.resourceCounter.put(BLOCKTIME_KEY, DateTime.now())
+            storage.resourceCounter.add(BLOCKTIME_KEY, DateTime.now())
             throw BlockException("Maximum number of exception limit")
         }
     }

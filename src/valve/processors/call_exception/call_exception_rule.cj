@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors.call_exception
+package hystrix_cj.valve.processors.call_exception
 
-import valve.standard.AbstractRule
+import hystrix_cj.valve.standard.AbstractRule
 
 public class CallExceptionRule <: AbstractRule {
     private var _statisticalSecond: Option<Int64>   //统计时长 秒
@@ -60,6 +60,6 @@ public class CallExceptionRule <: AbstractRule {
         }
     }
     public func toString():String{
-        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, count:${_count}, durationSecond:${_durationSecond}}"
+        return "{resource:\"${_resource}\", statisticalSecond:${_statisticalSecond}, count:${_count}, durationSecond:${_durationSecond}}"
     }
 }

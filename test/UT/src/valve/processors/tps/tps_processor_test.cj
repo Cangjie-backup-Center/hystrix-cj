@@ -21,17 +21,17 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.tps
+package hystrix_cj_unit_test.valve.processors.tps
 
-from std import unittest.*
-from std import time.*
-from std import sync.*
-from std import collection.*
-from hystrix_cj import valve.limiter.*
-from hystrix_cj import valve.manager.RuleManager
-from hystrix_cj import valve.surround.ProtectedResrouce
-from hystrix_cj import valve.processors.tps.*
-from hystrix_cj import valve.exception.*
+import std.unittest.*
+import std.time.*
+import std.sync.*
+import std.collection.*
+import hystrix_cj.valve.limiter.*
+import hystrix_cj.valve.manager.RuleManager
+import hystrix_cj.valve.surround.ProtectedResrouce
+import hystrix_cj.valve.processors.tps.*
+import hystrix_cj.valve.exception.*
 
 @Test
 class TPSProcessorTest{
@@ -53,7 +53,7 @@ class TPSProcessorTest{
                     println("exception")
                 }
             }
-            threadList.append(fut)
+            threadList.add(fut)
         }
         for(f in threadList){
             f.get()
@@ -77,7 +77,7 @@ class TPSProcessorTest{
                     println("exception")
                 }
             }
-            threadList.append(fut) 
+            threadList.add(fut) 
         }
         for(f in threadList){
             f.get()
@@ -91,7 +91,7 @@ class TPSProcessorTest{
                     println("exception")
                 }
             }
-            threadList.append(fut) 
+            threadList.add(fut) 
         }
         for(f in threadList){
             f.get()

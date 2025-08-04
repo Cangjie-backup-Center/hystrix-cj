@@ -21,20 +21,20 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors.tps
+package hystrix_cj.valve.processors.tps
 
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import random.Random
+import std.collection.*
+import std.sync.*
+import std.time.*
+import std.random.Random
 
-import valve.standard.*
-import valve.exception.BlockException
-import valve.statistics.*
+import hystrix_cj.valve.standard.*
+import hystrix_cj.valve.exception.BlockException
+import hystrix_cj.valve.statistics.*
 
 public class TPSProcessor <: ProcessorInterface {
     public static const RULE_KEY_TPS="RULE_KEY_TPS"
-    private static let _mtx = ReentrantMutex()
+    //private static let _mtx = ReentrantMutex()
     private static var _processor: TPSProcessor = TPSProcessor()
 
     private init() {

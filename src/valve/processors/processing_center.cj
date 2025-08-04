@@ -21,25 +21,27 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors
+package hystrix_cj.valve.processors
 
-from std import collection.*
-from std import sync.*
-from std import log.*
-import valve.standard.AbstractRule
-import valve.standard.ProcessorInterface
-import valve.statistics.Storage
-import valve.exception.BlockException
+import std.collection.*
+import std.sync.*
+import std.io.{OutputStream, ByteBuffer, BufferedOutputStream}
+import std.env.*
+import hystrix_cj.valve.log.Logger
+import hystrix_cj.valve.standard.AbstractRule
+import hystrix_cj.valve.standard.ProcessorInterface
+import hystrix_cj.valve.statistics.Storage
+import hystrix_cj.valve.exception.BlockException
 
 /**
    执行限流熔断规则的调度类
  */
 public class ProcessingCenter {
-    private let logger: SimpleLogger = SimpleLogger()
+    let logger:Logger = Logger.getLogger()
     private var _resource: String
     private var _ruleProcessorList: ArrayList<RuleProcessor> = ArrayList<RuleProcessor>()
     //private var _storageMap: HashMap<String, Storage> = HashMap<String, Storage>()
-    private static let mtx = ReentrantMutex()
+    private static let mtx = Mutex()
 
     private init(resource: String, ruleList: Option<ArrayList<AbstractRule>>) {
         this._resource = resource
@@ -50,7 +52,7 @@ public class ProcessingCenter {
                 if (processor.isSome()) {
                     var storage = Storage(resource, rule.ruleKey)
                     var ruleProcessor: RuleProcessor = RuleProcessor(rule, processor.getOrThrow(), storage)
-                    _ruleProcessorList.append(ruleProcessor)
+                    _ruleProcessorList.add(ruleProcessor)
                 }
             }
         }

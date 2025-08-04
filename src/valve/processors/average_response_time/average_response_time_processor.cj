@@ -21,20 +21,21 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors.average_response_time
+package hystrix_cj.valve.processors.average_response_time
 
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import random.Random
-import valve.statistics.*
-import valve.exception.BlockException
-import valve.standard.ProcessorInterface
+import std.collection.*
+import std.sync.*
+import std.time.*
+import std.random.Random
+import hystrix_cj.valve.statistics.*
+import hystrix_cj.valve.standard.*
+import hystrix_cj.valve.exception.BlockException
+import hystrix_cj.valve.standard.ProcessorInterface
 
 public class AverageResponseTimeProcessor <: ProcessorInterface {
     public static const RULE_KEY_AVERAGE_RESPONSE_TIME = "RULE_KEY_AVERAGE_RESPONSE_TIME"
     private static const BLOCKTIME_KEY = "blockTime"
-    private static let _mtx = ReentrantMutex()
+    //private static let _mtx = ReentrantMutex()
     private static var _processor: AverageResponseTimeProcessor = AverageResponseTimeProcessor()
 
     private init() {
@@ -53,7 +54,7 @@ public class AverageResponseTimeProcessor <: ProcessorInterface {
 
         var slidingWindow: SlidingWindow = storage.getResourceSimpleSlidingWindow(defaultValue: default)
 
-        storage.threadCounter.put(BLOCKTIME_KEY, DateTime.now())
+        storage.threadCounter.add(BLOCKTIME_KEY, DateTime.now())
     }
 
     public func execute(storage: Storage, abstractRule: AbstractRule): Unit {
@@ -83,7 +84,7 @@ public class AverageResponseTimeProcessor <: ProcessorInterface {
 
         if (exceptionRule.avgTimeMillisecond.isSome()) {
             if (exceptionRule.avgTimeMillisecond.getOrThrow() < average && exceptionRule.minRequest < count) {
-                storage.resourceCounter.put(BLOCKTIME_KEY, DateTime.now())
+                storage.resourceCounter.add(BLOCKTIME_KEY, DateTime.now())
                 throw BlockException("average response time limit")
             }
         }

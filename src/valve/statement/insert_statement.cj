@@ -21,11 +21,11 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.statement
+package hystrix_cj.valve.statement
 
-from std import ast.*
-from std import collection.*
-import valve.constants.DefaultConstants
+import std.ast.*
+import std.collection.*
+import hystrix_cj.valve.constants.DefaultConstants
 
 /**
    插码类，用于构造插入目标代码前后的语句
@@ -43,25 +43,25 @@ public class InsertStatement {
         let list: ArrayList<Token> = ArrayList<Token>()
 
         let resourceName = propertyOperator.getValueOrDefault("resource", DefaultConstants.DEFAULT_RESOURCE_NAME) //取资源名
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.VAR)) //var 
-        list.append(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter")) //变量名
-        list.append(Token(TokenKind.ASSIGN))      //=
-        list.append(Token(TokenKind.IDENTIFIER, "ResourceLimiter"))    //类型
-        list.append(Token(TokenKind.LPAREN))                         // （
-        list.append(Token(TokenKind.STRING_LITERAL, resourceName))  // 资源名称 ResourceLimiter类 init函数的参数
-        list.append(Token(TokenKind.RPAREN))                // ）
-        list.append(Token(TokenKind.NL)) 
-        list.append(Token(TokenKind.TRY))                // try
-        list.append(Token(TokenKind.LCURL))               // {
-        list.append(Token(TokenKind.NL))
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.VAR)) //var 
+        list.add(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter")) //变量名
+        list.add(Token(TokenKind.ASSIGN))      //=
+        list.add(Token(TokenKind.IDENTIFIER, "ResourceLimiter"))    //类型
+        list.add(Token(TokenKind.LPAREN))                         // （
+        list.add(Token(TokenKind.STRING_LITERAL, resourceName))  // 资源名称 ResourceLimiter类 init函数的参数
+        list.add(Token(TokenKind.RPAREN))                // ）
+        list.add(Token(TokenKind.NL)) 
+        list.add(Token(TokenKind.TRY))                // try
+        list.add(Token(TokenKind.LCURL))               // {
+        list.add(Token(TokenKind.NL))
 
-        list.append(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter"))    //变量名
-        list.append(Token(TokenKind.DOT, "."))                          // .  点操作符
-        list.append(Token(TokenKind.IDENTIFIER, "begin"))            //begin函数
-        list.append(Token(TokenKind.LPAREN))           //(
-        list.append(Token(TokenKind.RPAREN))           // )
-        list.append(Token(TokenKind.NL))
+        list.add(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter"))    //变量名
+        list.add(Token(TokenKind.DOT, "."))                          // .  点操作符
+        list.add(Token(TokenKind.IDENTIFIER, "begin"))            //begin函数
+        list.add(Token(TokenKind.LPAREN))           //(
+        list.add(Token(TokenKind.RPAREN))           // )
+        list.add(Token(TokenKind.NL))
         return list
     }
 
@@ -74,32 +74,32 @@ public class InsertStatement {
     */
     public func after(propertyOperator: PropertyOperator): ArrayList<Token> {
         let list: ArrayList<Token> = ArrayList<Token>()
-        list.append(Token(TokenKind.RCURL)) //}
-        list.append(Token(TokenKind.CATCH)) //catch
-        list.append(Token(TokenKind.LPAREN)) //(
-        list.append(Token(TokenKind.IDENTIFIER, "blockException")) // blockException
-        list.append(Token(TokenKind.COLON)) // 冒号
-        list.append(Token(TokenKind.IDENTIFIER, "BlockException")) //Exception     
-        list.append(Token(TokenKind.RPAREN)) // )
-        list.append(Token(TokenKind.LCURL)) // {
-        list.append(Token(TokenKind.NL))
+        list.add(Token(TokenKind.RCURL)) //}
+        list.add(Token(TokenKind.CATCH)) //catch
+        list.add(Token(TokenKind.LPAREN)) //(
+        list.add(Token(TokenKind.IDENTIFIER, "blockException")) // blockException
+        list.add(Token(TokenKind.COLON)) // 冒号
+        list.add(Token(TokenKind.IDENTIFIER, "BlockException")) //Exception     
+        list.add(Token(TokenKind.RPAREN)) // )
+        list.add(Token(TokenKind.LCURL)) // {
+        list.add(Token(TokenKind.NL))
         if (propertyOperator.getValueOrNone("fallback").isSome()) { //处理降级
             var functionName = propertyOperator.getValueOrNone("fallback").getOrThrow()
             if(functionName.contains(".")){
                 let funCall:Array<String> = functionName.split(".",2,removeEmpty:true)
                 let className=funCall[0]
                 let methodName=funCall[1]
-                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
-                list.append(Token(TokenKind.IDENTIFIER, className))
-                list.append(Token(TokenKind.DOT, ".")) 
-                list.append(Token(TokenKind.IDENTIFIER, methodName))
-                list.append(Token(TokenKind.LPAREN)) //括号
-                list.append(Token(TokenKind.RPAREN))
+                list.add(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.add(Token(TokenKind.IDENTIFIER, className))
+                list.add(Token(TokenKind.DOT, ".")) 
+                list.add(Token(TokenKind.IDENTIFIER, methodName))
+                list.add(Token(TokenKind.LPAREN)) //括号
+                list.add(Token(TokenKind.RPAREN))
             }else{
-                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
-                list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
-                list.append(Token(TokenKind.LPAREN)) //括号
-                list.append(Token(TokenKind.RPAREN))
+                list.add(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.add(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
+                list.add(Token(TokenKind.LPAREN)) //括号
+                list.add(Token(TokenKind.RPAREN))
             }
         } else if (propertyOperator.getValueOrNone("fallbackFunc").isSome()) { //因为开始设计时，打算支持一种 fallbackExpression
             var functionName = propertyOperator.getValueOrNone("fallbackFunc").getOrThrow()
@@ -107,55 +107,55 @@ public class InsertStatement {
                 let funCall:Array<String> = functionName.split(".",2,removeEmpty:true)
                 let className=funCall[0]
                 let methodName=funCall[1]
-                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
-                list.append(Token(TokenKind.IDENTIFIER, className))
-                list.append(Token(TokenKind.DOT, ".")) 
-                list.append(Token(TokenKind.IDENTIFIER, methodName))
-                list.append(Token(TokenKind.LPAREN)) //括号
-                list.append(Token(TokenKind.RPAREN))
+                list.add(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.add(Token(TokenKind.IDENTIFIER, className))
+                list.add(Token(TokenKind.DOT, ".")) 
+                list.add(Token(TokenKind.IDENTIFIER, methodName))
+                list.add(Token(TokenKind.LPAREN)) //括号
+                list.add(Token(TokenKind.RPAREN))
             }else{
-                list.append(Token(TokenKind.RETURN, "return")) //return                  // return
-                list.append(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
-                list.append(Token(TokenKind.LPAREN)) //括号
-                list.append(Token(TokenKind.RPAREN))
+                list.add(Token(TokenKind.RETURN, "return")) //return                  // return
+                list.add(Token(TokenKind.IDENTIFIER, functionName)) // 函数名           //取宏属性配置的函数名
+                list.add(Token(TokenKind.LPAREN)) //括号
+                list.add(Token(TokenKind.RPAREN))
             }
         } else { //没有配置降级函数，抛出 BlockException异常
-            list.append(Token(TokenKind.THROW, "throw")) //throw
-            list.append(Token(TokenKind.IDENTIFIER, "blockException")) // e
+            list.add(Token(TokenKind.THROW, "throw")) //throw
+            list.add(Token(TokenKind.IDENTIFIER, "blockException")) // e
         }
 
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.RCURL)) // }
-        list.append(Token(TokenKind.CATCH)) //catch
-        list.append(Token(TokenKind.LPAREN)) //(
-        list.append(Token(TokenKind.IDENTIFIER, "otherException")) // blockException
-        list.append(Token(TokenKind.COLON)) // 冒号
-        list.append(Token(TokenKind.IDENTIFIER, "Exception")) //Exception     
-        list.append(Token(TokenKind.RPAREN)) // )
-        list.append(Token(TokenKind.LCURL)) // {
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter"))    //变量名
-        list.append(Token(TokenKind.DOT, "."))                          // .  点操作符
-        list.append(Token(TokenKind.IDENTIFIER, "fail"))            //begin函数
-        list.append(Token(TokenKind.LPAREN))           //(
-        list.append(Token(TokenKind.IDENTIFIER, "otherException"))
-        list.append(Token(TokenKind.RPAREN))           // ) 
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.THROW, "throw")) //throw
-        list.append(Token(TokenKind.IDENTIFIER, "otherException")) // e
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.RCURL)) //}
-        list.append(Token(TokenKind.FINALLY, "finally")) //finally
-        list.append(Token(TokenKind.LCURL)) //{
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter")) //valve_limiter_resourcelimiter变量
-        list.append(Token(TokenKind.DOT, ".")) // .操作符
-        list.append(Token(TokenKind.IDENTIFIER, "close")) //close 函数名
-        list.append(Token(TokenKind.LPAREN)) // （
-        list.append(Token(TokenKind.RPAREN)) //  ）
-        list.append(Token(TokenKind.NL))
-        list.append(Token(TokenKind.RCURL))
-        list.append(Token(TokenKind.NL))
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.RCURL)) // }
+        list.add(Token(TokenKind.CATCH)) //catch
+        list.add(Token(TokenKind.LPAREN)) //(
+        list.add(Token(TokenKind.IDENTIFIER, "otherException")) // blockException
+        list.add(Token(TokenKind.COLON)) // 冒号
+        list.add(Token(TokenKind.IDENTIFIER, "Exception")) //Exception     
+        list.add(Token(TokenKind.RPAREN)) // )
+        list.add(Token(TokenKind.LCURL)) // {
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter"))    //变量名
+        list.add(Token(TokenKind.DOT, "."))                          // .  点操作符
+        list.add(Token(TokenKind.IDENTIFIER, "fail"))            //begin函数
+        list.add(Token(TokenKind.LPAREN))           //(
+        list.add(Token(TokenKind.IDENTIFIER, "otherException"))
+        list.add(Token(TokenKind.RPAREN))           // ) 
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.THROW, "throw")) //throw
+        list.add(Token(TokenKind.IDENTIFIER, "otherException")) // e
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.RCURL)) //}
+        list.add(Token(TokenKind.FINALLY, "finally")) //finally
+        list.add(Token(TokenKind.LCURL)) //{
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.IDENTIFIER, "valve_limiter_resourcelimiter")) //valve_limiter_resourcelimiter变量
+        list.add(Token(TokenKind.DOT, ".")) // .操作符
+        list.add(Token(TokenKind.IDENTIFIER, "close")) //close 函数名
+        list.add(Token(TokenKind.LPAREN)) // （
+        list.add(Token(TokenKind.RPAREN)) //  ）
+        list.add(Token(TokenKind.NL))
+        list.add(Token(TokenKind.RCURL))
+        list.add(Token(TokenKind.NL))
         return list
     }
 }

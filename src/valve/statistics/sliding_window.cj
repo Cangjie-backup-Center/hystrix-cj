@@ -21,10 +21,10 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.statistics
+package hystrix_cj.valve.statistics
 
-from std import collection.*
-from std import time.*
+import std.collection.*
+import std.time.*
 
 /***
 滑动窗口
@@ -80,7 +80,7 @@ public class SlidingWindow {
 
         if (!isGridExists) {
             var newGrid: StatisticalIntGrid = StatisticalIntGrid(timeId, value)
-            _window.append(newGrid)
+            _window.addLast(newGrid)
         }
         maintenance()  ///维护过期数据
     }

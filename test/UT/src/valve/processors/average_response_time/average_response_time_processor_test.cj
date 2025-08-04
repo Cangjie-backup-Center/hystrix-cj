@@ -21,17 +21,17 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.average_response_time
+package hystrix_cj_unit_test.valve.processors.average_response_time
 
-from std import collection.*
-from std import unittest.*
-from std import time.*
-from std import sync.*
-from hystrix_cj import valve.limiter.*
-from hystrix_cj import valve.manager.RuleManager
-from hystrix_cj import valve.exception.*
-from hystrix_cj import valve.processors.average_response_time.*
-from hystrix_cj import valve.surround.ProtectedResrouce
+import std.collection.*
+import std.unittest.*
+import std.time.*
+import std.sync.*
+import hystrix_cj.valve.limiter.*
+import hystrix_cj.valve.manager.RuleManager
+import hystrix_cj.valve.exception.*
+import hystrix_cj.valve.processors.average_response_time.*
+import hystrix_cj.valve.surround.ProtectedResrouce
 
 @Test
 public class AverageResponseTimeProcessorTest {

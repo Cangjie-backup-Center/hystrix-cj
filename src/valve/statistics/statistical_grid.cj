@@ -21,7 +21,7 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.statistics
+package hystrix_cj.valve.statistics
 
 public abstract class StatisticalGrid<T> {
     private var _timeId: Int64

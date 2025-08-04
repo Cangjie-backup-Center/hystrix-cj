@@ -21,26 +21,33 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.manager
+package hystrix_cj.valve.manager
 
-from std import collection.*
-from std import log.*
-from std import console.Console
-import valve.standard.AbstractRule
-import valve.config.XmlRulesParser
+
+import std.collection.*
+
+
+import std.io.{OutputStream, ByteBuffer, BufferedOutputStream}
+import std.env.*
+import std.console.Console
+import hystrix_cj.valve.log.Logger
+import hystrix_cj.valve.config.JsonRulesParser
+import hystrix_cj.valve.standard.AbstractRule
 
 /**
 规则管理器
 定义的规则对象需要调用此类的putRule才会生效
 */
 public class RuleManager{
-    private static let logger: SimpleLogger = SimpleLogger("RuleManager", LogLevel.INFO, Console.stdOut)
+    private static let logger:Logger = Logger.getLogger()
+
     //key是资源名称，value是规则列表
     private static var _ruleResourceMap: HashMap<String,ArrayList<AbstractRule>> = HashMap<String,ArrayList<AbstractRule>>()
 
     public static func putRule(rule: AbstractRule) :Unit{
         var ruleResourceName:String = rule.resource
-        logger.info("put rule:"+rule.toString())
+        logger.debug("put rule:"+rule.toString())
+        
         if(_ruleResourceMap.contains(ruleResourceName)){   //资源配置已存在
             var ruleList: ArrayList<AbstractRule> = _ruleResourceMap[ruleResourceName]
             for(i in 0..ruleList.size){        //先检查是否有相同ruleKey，存在就覆盖
@@ -59,10 +66,10 @@ public class RuleManager{
             熔断降级功能在执行过程中规则是每次执行都会到这里获取，所以如果在运行过程中添加规则可以立即生效
             */
 
-            ruleList.append(rule)
+            ruleList.add(rule)
         }else{ //如果该资源还没有配置，新建一个list
             var ruleList: ArrayList<AbstractRule> = ArrayList<AbstractRule>()
-            ruleList.append(rule)
+            ruleList.add(rule)
             _ruleResourceMap[ruleResourceName] = ruleList
         }
     }
@@ -80,10 +87,13 @@ public class RuleManager{
     * 加载规则配置文件
     */
     public static func loadFromConfigFile(filePath:String) :Unit{
-        let paser = XmlRulesParser()
-        let rules:ArrayList<AbstractRule> = paser.parse(filePath)
-        logger.info("Number of rules read from the configuration file: ${rules.size}")
-        for (rule in rules) {
+
+        var parser = JsonRulesParser()
+        var ruleList:ArrayList<AbstractRule> = parser.parse(filePath)
+        if(ruleList.isEmpty()){
+            logger.warn("There is no valid configuration in the file ${filePath}")
+        }
+        for(rule in ruleList){
             putRule(rule)
         }
     }

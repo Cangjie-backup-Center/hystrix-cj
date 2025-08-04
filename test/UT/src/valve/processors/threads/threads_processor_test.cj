@@ -21,17 +21,17 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.threads
+package hystrix_cj_unit_test.valve.processors.threads
 
-from std import unittest.*
-from std import time.*
-from std import sync.*
-from std import collection.*
-from hystrix_cj import valve.limiter.*
-from hystrix_cj import valve.manager.RuleManager
-from hystrix_cj import valve.surround.ProtectedResrouce
-from hystrix_cj import valve.processors.threads.*
-from hystrix_cj import valve.exception.*
+import std.unittest.*
+import std.time.*
+import std.sync.*
+import std.collection.*
+import hystrix_cj.valve.limiter.*
+import hystrix_cj.valve.manager.RuleManager
+import hystrix_cj.valve.surround.ProtectedResrouce
+import hystrix_cj.valve.processors.threads.*
+import hystrix_cj.valve.exception.*
 
 @Test
 class ThreadsProcessorTest{
@@ -42,17 +42,19 @@ class ThreadsProcessorTest{
         rule.resource="circuitBreaker"  //被保护的资源名
         rule.maxThreads = 2            //线程数
 
+        var counter:AtomicUInt64=AtomicUInt64(0)
         RuleManager.putRule(rule)
         let threadList:ArrayList<Future<Unit>> = ArrayList<Future<Unit>>()
         for(i in 0..50){
             let fut = spawn{=>
                 try{
+                    
                     println(circuitBreakerFunction())
                 }catch (e:Exception) {
                     println("exception")
                 }
             }
-            threadList.append(fut)
+            threadList.add(fut)
         }
         for(f in threadList){
             f.get()
@@ -76,7 +78,7 @@ class ThreadsProcessorTest{
                     println("exception")
                 }
             }
-            threadList.append(fut)
+            threadList.add(fut)
         }
         for(f in threadList){
             f.get()

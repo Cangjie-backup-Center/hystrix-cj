@@ -21,7 +21,7 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.constants
+package hystrix_cj.valve.constants
 
 public class DefaultConstants {
     public static const DEFAULT_RESOURCE_NAME = "default"

@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.tps
+package hystrix_cj.valve.processors.tps
 
-import valve.standard.AbstractRule
+import hystrix_cj.valve.standard.AbstractRule
 
 public class TpsRule <: AbstractRule {
 
@@ -52,6 +52,6 @@ public class TpsRule <: AbstractRule {
         }
     }
     public func toString():String{
-        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, count:${_count}}"
+        return "{resource:\"${_resource}\", statisticalSecond:${_statisticalSecond}, count:${_count}}"
     }
 }

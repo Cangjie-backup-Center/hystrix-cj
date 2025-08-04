@@ -21,7 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.statement
+package hystrix_cj.valve.statement
+
+import std.collection.*
 
 /**
 辅助操作Property的类

@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.standard
+package hystrix_cj.valve.standard
 
-import valve.constants.DefaultConstants
+import hystrix_cj.valve.constants.DefaultConstants
 
 /**
 所有规则类的父类
@@ -66,6 +66,6 @@ public abstract class AbstractRule {
         }
     }
     public open func toString():String{
-        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}}"
+        return "{resource:\"${_resource}\"}"
     }
 }

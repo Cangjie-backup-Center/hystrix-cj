@@ -21,19 +21,20 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.processors.threads
+package hystrix_cj.valve.processors.threads
 
-from std import collection.*
-from std import sync.*
-from std import time.*
-from std import random.Random
-import valve.exception.BlockException
-import valve.standard.ProcessorInterface
-import valve.statistics.Storage
+import std.collection.*
+import std.sync.*
+import std.time.*
+import std.random.Random
+import hystrix_cj.valve.standard.*
+import hystrix_cj.valve.exception.BlockException
+import hystrix_cj.valve.standard.ProcessorInterface
+import hystrix_cj.valve.statistics.Storage
 
 public class ThreadsProcessor <: ProcessorInterface {
     public static const THREADS_RULE_KEY = "threads_rule"
-    private static let _mtx = ReentrantMutex()
+    //private static let _mtx = ReentrantMutex()
     private static var _processor: ThreadsProcessor = ThreadsProcessor()
 
     private init() {
@@ -45,6 +46,7 @@ public class ThreadsProcessor <: ProcessorInterface {
     public func begin(storage:Storage, abstractRule: AbstractRule): Unit {
         var resourceCounter:AtomicInt64 = storage.getResourceSimpleIntCounter()
         resourceCounter.fetchAdd(1)
+        println("begin:"+resourceCounter.load().toString())
     }
 
     public func execute(storage:Storage, abstractRule: AbstractRule): Unit {
@@ -56,7 +58,7 @@ public class ThreadsProcessor <: ProcessorInterface {
         var resourceCounter: AtomicInt64 = storage.getResourceSimpleIntCounter()
         
         var maxThreads: Int64 = threadsRule.maxThreads.getOrThrow()
-        
+        println("execute:"+resourceCounter.load().toString())
         if (resourceCounter.load() > maxThreads) { 
             throw BlockException("Maximum number of threads limit")
         }
@@ -68,7 +70,7 @@ public class ThreadsProcessor <: ProcessorInterface {
     public func recovery(storage:Storage): Unit {
         var resourceCounter:AtomicInt64 = storage.getResourceSimpleIntCounter()
         resourceCounter.fetchSub(1)
-
+        println("recovery:"+resourceCounter.load().toString())
         println("thread count: ${resourceCounter.load()}")
     }
 }

@@ -21,11 +21,12 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
  
-package valve.statistics
+package hystrix_cj_unit_test.valve.statistics
 
-from std import time.*
-from std import sync.*
-from hystrix_cj import valve.statistics.*
+import std.time.*
+import std.sync.*
+import hystrix_cj.valve.statistics.*
+
 @Test
 class SlidingWindowTest{
 

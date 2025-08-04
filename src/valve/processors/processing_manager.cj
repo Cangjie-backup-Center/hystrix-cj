@@ -21,14 +21,15 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors
+package hystrix_cj.valve.processors
 
-from std import collection.*
+import std.collection.*
 
-import valve.processors.threads.ThreadsProcessor
-import valve.processors.tps.TPSProcessor
-import valve.processors.call_exception.CallExceptionProcessor
-import valve.processors.average_response_time.AverageResponseTimeProcessor
+import hystrix_cj.valve.processors.threads.ThreadsProcessor
+import hystrix_cj.valve.processors.tps.TPSProcessor
+import hystrix_cj.valve.standard.*
+import hystrix_cj.valve.processors.call_exception.CallExceptionProcessor
+import hystrix_cj.valve.processors.average_response_time.AverageResponseTimeProcessor
 
 public class ProcessingManager{
     // key为规则rule_key, value为处理类
@@ -42,7 +43,7 @@ public class ProcessingManager{
     }
 
     public static func addProcessor(ruleKey:String,processor:ProcessorInterface){
-        _ruleProcessorMap.put(ruleKey,processor)
+        _ruleProcessorMap.add(ruleKey,processor)
     }
     
     public static func ruleProcessorMapping(ruleKey :String):Option<ProcessorInterface>{

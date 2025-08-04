@@ -21,9 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.processors.average_response_time
+package hystrix_cj.valve.processors.average_response_time
 
-import valve.standard.AbstractRule
+import hystrix_cj.valve.standard.AbstractRule
 
 public class AverageResponseTimeRule <: AbstractRule {
     private var _statisticalSecond: Option<Int64>   //统计时长 秒
@@ -70,6 +70,6 @@ public class AverageResponseTimeRule <: AbstractRule {
         }
     }
     public func toString():String{
-        return "{resource:\"${_resource}\", mainSwitch:${_mainSwitch}, statisticalSecond:${_statisticalSecond}, avgTimeMillisecond:${_avgTimeMillisecond}, durationSecond:${_durationSecond}, minRequest:${_minRequest}}"
+        return "{resource:\"${_resource}\", statisticalSecond:${_statisticalSecond}, avgTimeMillisecond:${_avgTimeMillisecond}, durationSecond:${_durationSecond}, minRequest:${_minRequest}}"
     }
 }

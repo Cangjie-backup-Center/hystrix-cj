@@ -21,8 +21,11 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 
-package valve.statistics
-from std import sync.*
+package hystrix_cj.valve.statistics
+
+import std.sync.*
+import std.collection.*
+
 public class ResourceStorage{
     private static let _counter:HashMap<String, RuleStorage> = HashMap<String, RuleStorage>()
 
@@ -33,7 +36,7 @@ public class ResourceStorage{
             return ruleStorage.getRuleCounter(ruleKey)
         }else{
             var resourceCounter = RuleStorage()
-            _counter.put(resoureceName,resourceCounter)
+            _counter.add(resoureceName,resourceCounter)
             return resourceCounter.getRuleCounter(ruleKey)
         }
         return HashMap<String, Any>()
@@ -49,7 +52,7 @@ class RuleStorage{
             return counterOption.getOrThrow()
         }else{
             var counter = HashMap<String, Any>()
-            _counter.put(ruleKey,counter)
+            _counter.add(ruleKey,counter)
             return counter
         }
         return HashMap<String, Any>()
