@@ -32,7 +32,6 @@ import hystrix_cj.valve.manager.RuleManager
 
 /**
 资源限制的关键入口
-本类实现了Resource接口，支持 try-with-resources方式调用
 */
 public class ResourceLimiter <: Resource {
     private var _resource: String                 //资源名

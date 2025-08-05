@@ -188,7 +188,6 @@ public func faultFunction():Unit{
 }
 ```
 
-注：仓颉1.0.0 不要使用 Try-With-Resources 表达式的方式调用 ResourceLimiter。计数器回收存在问题，正在与仓颉团队沟通
 
 1. 宏方式配置降级
    
